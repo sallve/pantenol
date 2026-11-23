@@ -1,5 +1,42 @@
 {%- assign transaction_message = transactions[0].receipt["x_message"] | downcase -%}
 
+{% assign beautyFridayNoticeExpiresAt = '2026-12-07T12:00:00-03:00' | date: '%s' | plus: 0 %}
+{% assign notificationRenderedAt = 'now' | date: '%s' | plus: 0 %}
+{% capture beautyFridayDeliveryNotice %}
+{% if notificationRenderedAt < beautyFridayNoticeExpiresAt %}
+<!-- Info block - Prazo de entrega Beauty Friday -->
+<table style="
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  width: 90%;
+  padding: 20px;
+  border-collapse: collapse;
+  border-spacing: 0px;
+  margin: 20px auto;
+" cellpadding="0" cellspacing="0">
+  <tr>
+    <td style="
+      padding: 16px;
+      margin: 0;
+      vertical-align: top;
+    " valign="top">
+      <p style="
+        margin: 0;
+        font-family: 'Poppins', 'Roboto', arial, 'helvetica neue', helvetica, sans-serif;
+        font-size: 14px;
+        color: #6c757d;
+        line-height: 20px;
+        letter-spacing: 0.8px;
+      ">
+        Por conta do alto volume de pedidos na Beauty Friday, seu prazo de entrega pode sofrer alterações
+      </p>
+    </td>
+  </tr>
+</table>
+{% endif %}
+{% endcapture %}
+
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
@@ -225,8 +262,9 @@ alt style="display: block;border: 0;outline: none;text-decoration: none;-ms-inte
 src="https://cdn.shopify.com/s/files/1/0645/6895/1003/files/status-pedido_etapa-1.png?v=1670930925"
 alt style="display: block;border: 0;outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;" width="100%" />
                 </a>
+    {{ beautyFridayDeliveryNotice }}
     <p class="email_body" style="padding-top:0px;">
-        <br><br><br>
+        <br>
 <a href="{{ order_status_url }}" style="color: #ffffff;background-color: #000;padding: 10px 40px;letter-spacing: 1.2px;line-height: 18px;font-weight: 500;font-size: 12px;">ACOMPANHE SEU PEDIDO</a>
         <br>
       </p>
@@ -242,8 +280,9 @@ src="https://cdn.shopify.com/s/files/1/0645/6895/1003/files/status-pedido_etapa-
 alt style="display: block;border: 0;outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;" width="100%" />
               </a>
 
+      {{ beautyFridayDeliveryNotice }}
       <p class="email_body" style="padding-top:0px;">
-        <br><br><br>
+        <br>
 <a href="{{ order_status_url }}" style="color: #ffffff;background-color: #000;padding: 10px 40px;letter-spacing: 1.2px;line-height: 18px;font-weight: 500;font-size: 12px;">ACOMPANHE SEU PEDIDO</a>
         <br>
       </p>

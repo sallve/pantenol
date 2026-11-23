@@ -30,6 +30,50 @@
   endfor 
 %}
 
+{% assign sallveFridayNoticeExpiresAt = '2026-12-07T12:00:00-03:00' | date: '%s' | plus: 0 %}
+{% assign notificationRenderedAt = 'now' | date: '%s' | plus: 0 %}
+{% capture sallveFridayDeliveryNotice %}
+{% if notificationRenderedAt < sallveFridayNoticeExpiresAt %}
+<!-- Info block - Prazo de entrega Sallve Friday -->
+<tr style="border-collapse:collapse">
+  <td align="center" style="padding:20px;Margin:0">
+    <table style="
+      background-color: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 560px;
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+      border-collapse: collapse;
+      border-spacing: 0px;
+    " cellpadding="0" cellspacing="0">
+      <tr style="border-collapse:collapse">
+        <td style="
+          padding: 20px;
+          margin: 0;
+          vertical-align: top;
+        " valign="top">
+          <p style="
+            margin: 0;
+            -webkit-text-size-adjust: none;
+            -ms-text-size-adjust: none;
+            mso-line-height-rule: exactly;
+            font-size: 14px;
+            font-family: arial, 'helvetica neue', helvetica, sans-serif;
+            line-height: 20px;
+            color: #6c757d;
+          ">
+            Por conta do alto volume de pedidos na Sallve Friday, seu prazo de entrega pode sofrer alterações
+          </p>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>
+{% endif %}
+{% endcapture %}
+
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html
   style="
@@ -1358,6 +1402,7 @@
                                 style="padding: 0; margin: 0"
                                 ></td>
                                 </tr>
+                                {{ sallveFridayDeliveryNotice }}
                                 <tr style="border-collapse: collapse">
                                 <td
                                 align="center"
@@ -1462,6 +1507,7 @@
                                 style="padding: 0; margin: 0"
                                 ></td>
                                 </tr>
+                                {{ sallveFridayDeliveryNotice }}
                                 <tr style="border-collapse: collapse">
                                 <td
                                 align="center"
